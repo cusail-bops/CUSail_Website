@@ -137,7 +137,8 @@
   margin: 0;
   font-size: 2.1rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+  word-spacing: 0.15em;
   color: var(--accent);
 }
 
