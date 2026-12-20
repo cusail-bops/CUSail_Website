@@ -164,7 +164,7 @@
 
 .sponsor-page .section-header {
   margin: 0 0 1rem;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -191,20 +191,20 @@
 }
 
 .tier-label-sailvane {
-  font-size: 3.6rem;
+  font-size: 2.2rem;
   color: var(--accent);
 }
 
 .tier-label-motorboat {
-  font-size: 3rem;
+  font-size: 1.85rem;
 }
 
 .tier-label-sailboat {
-  font-size: 2.5rem;
+  font-size: 1.55rem;
 }
 
 .tier-label-kayak {
-  font-size: 2.1rem;
+  font-size: 1.3rem;
   color: #ffffff;
 }
 
@@ -316,10 +316,10 @@
 }
 
 @media (max-width: 640px) {
-  .tier-label-sailvane { font-size: 2.6rem; }
-  .tier-label-motorboat { font-size: 2.2rem; }
-  .tier-label-sailboat { font-size: 1.9rem; }
-  .tier-label-kayak { font-size: 1.7rem; }
+  .tier-label-sailvane { font-size: 1.8rem; }
+  .tier-label-motorboat { font-size: 1.55rem; }
+  .tier-label-sailboat { font-size: 1.35rem; }
+  .tier-label-kayak { font-size: 1.2rem; }
 
   .sponsor-body {
     padding-bottom: 28rem; /* stacked footer is taller on phones */
