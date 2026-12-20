@@ -1,3 +1,20 @@
+// Size the space under the last logos to fit the footer exactly.
+// (The footer is absolutely positioned at the bottom of <body>, and its
+// height changes with screen width, so a fixed padding leaves a big gap.)
+(function () {
+  var GAP = 64; // px between the last logo row and the footer
+  function fit() {
+    var body = document.querySelector(".sponsor-body");
+    var footer = document.getElementById("bottom-navbar");
+    if (!body || !footer) return;
+    var bodyPad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    body.style.paddingBottom = Math.max(GAP, footer.offsetHeight - bodyPad + GAP) + "px";
+  }
+  window.addEventListener("load", fit);
+  window.addEventListener("resize", fit);
+  fit();
+})();
+
 // Scroll-reveal animations for the sponsorship page (like Baja's AOS effects).
 // Elements with data-reveal="fade-up | fade-in | zoom-in" animate in when they
 // scroll into view. Optional data-reveal-delay="100" (ms).

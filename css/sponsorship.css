@@ -6,6 +6,7 @@
   --text-muted: #ffffff;
   --heading-font: "Archivo", "Open Sans", sans-serif;
   margin-top: 55px; /* fixed navbar height */
+  padding-bottom: 0 !important; /* .sponsor-body reserves the footer space instead of all.css main padding */
   box-sizing: border-box;
 }
 
