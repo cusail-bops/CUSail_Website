@@ -10,7 +10,7 @@ body {
   position: relative;
   padding-bottom: 50px;
   color: #FFFFFF;
-  background-color: #323232;
+  background-color: #1e1f21;
 }
 
 main {
@@ -91,11 +91,11 @@ p {
 
 /* desktop top navbar */
 #top-navbar {
-  background-color: #292828;
+  background-color: #151618;
   height: 55px;
   border-style: solid;
   border-width: .015px 0px .05px 0px;
-  border-color: #323232;
+  border-color: #2c2e31;
   position: fixed;
   top: 0;
   width: 100%;
@@ -140,14 +140,14 @@ p {
 
 /* desktop bottom navbar */
 #bottom-navbar {
-  background-color: #323232;
+  background-color: #151618;
   height: 225px;
   width: 100%;
   position: absolute;
   bottom: 0;
   border-style: solid;
   border-width: .1px 0px .1px 0px;
-  border-color: #323232;
+  border-color: #151618;
 }
 
 #bottom-navbar a:hover {
@@ -273,7 +273,7 @@ p {
 
   /* mobile top navbar */
   #mobile-top-navbar {
-    background-color:  #323232;
+    background-color:  #151618;
     height: 350px;
   }
 
