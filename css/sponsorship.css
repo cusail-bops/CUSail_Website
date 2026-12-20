@@ -156,7 +156,7 @@
 /* ----- Sponsor wall ----- */
 
 .sponsor-wall {
-  max-width: 1040px;
+  max-width: 1480px;
   margin: 6rem auto 0;
   padding: 0 1.25rem;
   scroll-margin-top: 80px;
@@ -191,20 +191,20 @@
 }
 
 .tier-label-sailvane {
-  font-size: 2.4rem;
+  font-size: 3.6rem;
   color: var(--accent);
 }
 
 .tier-label-motorboat {
-  font-size: 2rem;
+  font-size: 3rem;
 }
 
 .tier-label-sailboat {
-  font-size: 1.65rem;
+  font-size: 2.5rem;
 }
 
 .tier-label-kayak {
-  font-size: 1.4rem;
+  font-size: 2.1rem;
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -214,15 +214,15 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem 2rem;
+  gap: 1.5rem 1rem;
 }
 
 .logo-tile {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 210px;
-  height: 104px;
+  width: 296px;
+  height: 156px;
   padding: 0.5rem;
   border-radius: 12px;
   box-sizing: border-box;
@@ -231,7 +231,7 @@
 
 .logo-tile img {
   max-width: 100%;
-  max-height: 64px;
+  max-height: 96px;
   width: auto;
   height: auto;
   margin: 0;
@@ -253,30 +253,30 @@
 }
 
 .tier-sailvane .logo-tile {
-  width: 226px;
-  height: 130px;
+  width: 296px;
+  height: 195px;
 }
 
 .tier-sailvane .logo-tile img {
-  max-height: 84px;
+  max-height: 126px;
 }
 
 .tier-motorboat .logo-tile {
-  width: 220px;
-  height: 116px;
+  width: 296px;
+  height: 174px;
 }
 
 .tier-motorboat .logo-tile img {
-  max-height: 74px;
+  max-height: 111px;
 }
 
 .tier-kayak .logo-tile {
-  width: 200px;
-  height: 92px;
+  width: 290px;
+  height: 138px;
 }
 
 .tier-kayak .logo-tile img {
-  max-height: 54px;
+  max-height: 81px;
 }
 
 /* Contributors: individual / family donors, listed by name */
@@ -316,6 +316,11 @@
 }
 
 @media (max-width: 640px) {
+  .tier-label-sailvane { font-size: 2.6rem; }
+  .tier-label-motorboat { font-size: 2.2rem; }
+  .tier-label-sailboat { font-size: 1.9rem; }
+  .tier-label-kayak { font-size: 1.7rem; }
+
   .sponsor-body {
     padding-bottom: 28rem; /* stacked footer is taller on phones */
   }
@@ -342,14 +347,14 @@
   .tier-motorboat .logo-tile,
   .tier-kayak .logo-tile {
     width: 44%;
-    height: 90px;
+    height: 130px;
   }
 
   .logo-tile img,
   .tier-sailvane .logo-tile img,
   .tier-motorboat .logo-tile img,
   .tier-kayak .logo-tile img {
-    max-height: 60px;
+    max-height: 90px;
   }
 }
 
