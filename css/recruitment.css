@@ -417,3 +417,43 @@ body {
     margin-right: 1.25rem;
   }
 }
+
+/* Coffee chat button inside the Join CUSail! box */
+#coffee-chat-button-section {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 40px;
+}
+
+.apply-body .application-container + .section-header {
+  margin-top: 4rem;
+}
+
+/* Main application button: blue, like the Apply button in the menu */
+.application-button.application-button-primary {
+  background-color: #65C8D0;
+  color: #111315;
+  font-weight: 700;
+}
+
+.application-button.application-button-primary:hover {
+  background-color: #FFFFFF;
+  color: #111315;
+}
+
+/* Let the buttons in the Join box size to their text */
+.application-container .application-button {
+  flex: none;
+  width: auto;
+  margin: 0 1rem;
+}
+
+@media (min-width: 601px) {
+  .application-container .application-button {
+    white-space: nowrap;
+  }
+}
+
+#application-button-section {
+  align-items: center;
+}

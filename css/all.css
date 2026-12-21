@@ -513,10 +513,15 @@ p {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#navbar-links-container a.nav-apply:hover,
-#mobile-navbar-links-container a.nav-apply:hover,
+/* stays blue on the Apply page too; turns white only on hover */
 #navbar-links-container a.nav-apply.onThisPage,
 #mobile-navbar-links-container a.nav-apply.onThisPage {
+  background-color: #65C8D0;
+  color: #111315;
+}
+
+#navbar-links-container a.nav-apply:hover,
+#mobile-navbar-links-container a.nav-apply:hover {
   background-color: #FFFFFF;
   color: #111315;
 }
