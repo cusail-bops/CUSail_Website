@@ -42,8 +42,13 @@
   transition: opacity 0.3s ease;
 }
 
-.team-photo-wrap:hover .team-photo-hover,
-.team-photo-wrap:focus-within .team-photo-hover{
+@media (hover: hover) {
+  .team-photo-wrap:hover .team-photo-hover {
+    opacity: 1;
+  }
+}
+
+.team-photo-wrap:focus-visible .team-photo-hover {
   opacity: 1;
 }
 
@@ -537,14 +542,36 @@ body {
   }
 }
 
-.member:focus-within .member-info,
-.member.is-open .member-info {
+.member:focus-visible .member-info,
+.member:focus-within:has(a:focus-visible) .member-info,
+.member.is-open .member-info,
+.member.is-held .member-info {
   opacity: 1;
 }
 
-.member:focus-within .member-tag,
-.member.is-open .member-tag {
+.member:focus-visible .member-tag,
+.member:focus-within:has(a:focus-visible) .member-tag,
+.member.is-open .member-tag,
+.member.is-held .member-tag {
   opacity: 0;
+}
+
+/* Phones: no long-press image menu or text selection while holding a card */
+@media (hover: none), (pointer: coarse) {
+  .member {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .member img {
+    -webkit-user-drag: none;
+  }
+
+  .member.is-held {
+    transform: scale(0.98);
+  }
 }
 
 @media (max-width: 600px) {
@@ -588,5 +615,130 @@ body {
   .member-info,
   .member-tag {
     transition: none;
+  }
+}
+
+/* ---------- Intro (Rocketry-style): big left-aligned title, text, photo ---------- */
+main > .team-intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1rem;
+  text-align: left;
+}
+
+.team-intro-title {
+  margin: 0 0 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
+  text-align: left;
+}
+
+.team-intro-text {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #fff;
+  text-align: left;
+}
+
+.team-intro-hint {
+  margin: 0 0 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  color: #65c8d0;
+  text-align: left;
+}
+
+.team-intro .team-photo-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 2400 / 1492;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.team-intro #full-team-photo,
+.team-intro .team-photo-hover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  -webkit-user-drag: none;
+}
+
+.team-photo-wrap.is-held .team-photo-hover {
+  opacity: 1;
+}
+
+@media (max-width: 750px) {
+  main > .team-intro {
+    padding: 1.5rem 1.1rem 0.5rem;
+  }
+
+  .team-intro-text {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .team-intro-hint {
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .team-intro .team-photo-wrap {
+    border-radius: 8px;
+  }
+}
+
+/* Less empty space above "Our Team" on phones; stop the 1px sideways scroll */
+main {
+  overflow-x: clip;
+}
+
+@media (max-width: 750px) {
+  main {
+    margin-top: 1rem;
+  }
+}
+
+/* Wide screens: text on the left, team photo on the right side */
+@media (min-width: 1000px) {
+  main > .team-intro {
+    max-width: 1400px;
+    padding: 3rem 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .team-intro-title,
+  .team-intro-text,
+  .team-intro-hint {
+    grid-column: 1;
+  }
+
+  .team-intro .team-photo-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+
+  .team-intro-hint {
+    margin-bottom: 0;
   }
 }

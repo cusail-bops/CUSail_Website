@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>CUSail | Our Team</title>
+  <title>CUSail | Team</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
   <link rel="shortcut icon" type="image/png" href="../images/logos/boat.png" />
   <link rel="stylesheet" href="../css/all.css?v=18" />
   <script defer src="../js/all.js"></script>
-  <link rel="stylesheet" href="../css/ourteam.css?v=13" />
+  <link rel="stylesheet" href="../css/ourteam.css?v=16" />
   <link rel="stylesheet" href="../css/animations.css?v=8" />
 </head>
 
@@ -52,17 +52,21 @@
     </nav>
   </header>
   <main>
-    <p id="who-we-are-description">We are a team of 54 undergraduate students at Cornell University who share a passion
-      to build the next generation of robotic, intelligent sailboats.</p>
-    <div class="team-photo-wrap">
-      <img id="full-team-photo" src="../images/teamphotos/full.jpg" alt="Full Team Photo" />
-      <img class="team-photo-hover" src="../images/teamphotos/full_funny.JPG" alt="" aria-hidden="true" />
-    </div>
+    <section class="team-intro">
+      <h1 class="team-intro-title">Our Team</h1>
+      <p class="team-intro-text">Cornell University Autonomous Sailboat Team (CUSail) is a group of 54 undergraduate
+        students who share a passion for building the next generation of robotic, intelligent sailboats. Our members
+        span three subteams: mechanical, navigation, and business operations.</p>
+      <p class="team-intro-hint">Hover over any of our members below to learn more about them! (Press and hold on a phone.)</p>
+      <div class="team-photo-wrap" tabindex="0" aria-label="Full team photo. Hover, or press and hold on a phone, to see the fun version.">
+        <img id="full-team-photo" src="../images/teamphotos/team.jpg" width="2400" height="1492" alt="The full CUSail team on the stairs in Upson Hall" />
+        <img class="team-photo-hover" src="../images/teamphotos/team_funny.jpg" width="2400" height="1492" alt="" aria-hidden="true" />
+      </div>
+    </section>
 
     <section class="team-section" id="leads">
       <h3 class="team-title">Full Team Leads</h3>
       <p class="team-blurb">Our Leads ensure the team is fully prepared for the competition each June and is making progress on its long-term goals.</p>
-      <p class="team-hint">Hover over a photo to learn more (tap on a phone).</p>
       <div class="team-grid">
         <article class="member" tabindex="0">
           <img class="member-photo" loading="lazy" src="../images/headshots/skyler.jpg" alt="Skyler Walcoff" />
@@ -1342,21 +1346,79 @@
     </nav>
   </footer>
   <script>
-    // On touch screens (no hover), tap a photo to show/hide its info.
+    // Phones (no hover): press and hold a photo to see that member's info,
+    // like the sponsor logos. Let go and it closes. A quick tap keeps the
+    // info open (tap again to close) so the LinkedIn button can be used.
     (function () {
       var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (canHover) return;
       var cards = document.querySelectorAll(".member");
+      var HOLD_MS = 200;
+
+      function closeAll(except) {
+        cards.forEach(function (c) {
+          if (c !== except) {
+            c.classList.remove("is-open", "is-held");
+            c.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Team photo: show the fun version while it is held down
+      var photo = document.querySelector(".team-photo-wrap");
+      if (photo) {
+        var hideTimer = null;
+        photo.addEventListener("touchstart", function () {
+          clearTimeout(hideTimer);
+          photo.classList.add("is-held");
+        }, { passive: true });
+        ["touchend", "touchcancel"].forEach(function (ev) {
+          photo.addEventListener(ev, function () {
+            hideTimer = setTimeout(function () { photo.classList.remove("is-held"); }, 150);
+          });
+        });
+        photo.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      }
+
       cards.forEach(function (card) {
+        var timer = null, held = false, startX = 0, startY = 0;
         card.setAttribute("role", "button");
         card.setAttribute("aria-expanded", "false");
+
+        card.addEventListener("touchstart", function (e) {
+          if (e.target.closest("a")) return;
+          held = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          timer = setTimeout(function () {
+            held = true;
+            closeAll(card);
+            card.classList.add("is-held");
+          }, HOLD_MS);
+        }, { passive: true });
+
+        card.addEventListener("touchmove", function (e) {
+          var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+          if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+            clearTimeout(timer); // scrolling, not pressing
+          }
+        }, { passive: true });
+
+        function release() {
+          clearTimeout(timer);
+          if (held) {
+            setTimeout(function () { card.classList.remove("is-held"); }, 150);
+          }
+        }
+        card.addEventListener("touchend", release);
+        card.addEventListener("touchcancel", release);
+        card.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
         card.addEventListener("click", function (e) {
-          if (e.target.closest("a")) return; // let LinkedIn links work
+          if (e.target.closest("a")) return; // LinkedIn link works normally
+          if (held) { held = false; return; } // a hold already showed it
           var open = !card.classList.contains("is-open");
-          cards.forEach(function (c) {
-            c.classList.remove("is-open");
-            c.setAttribute("aria-expanded", "false");
-          });
+          closeAll(card);
           card.classList.toggle("is-open", open);
           card.setAttribute("aria-expanded", open ? "true" : "false");
         });
