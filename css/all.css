@@ -661,18 +661,24 @@ p {
   overflow: hidden;
 }
 
+#waves-img {
+  z-index: 2; /* waves in front of the boat */
+  pointer-events: none; /* the whole boat stays clickable */
+}
+
 #footer-logo {
-  bottom: calc(3.17vw - 2.65em);
+  z-index: 1;
+  bottom: calc(3.17vw - 1.7em);
 }
 
 @media (min-width: 1200px) {
   #footer-logo {
-    bottom: calc(3.17vw - 2.65em);
+    bottom: calc(3.17vw - 1.7em);
   }
 }
 
 @media (max-width: 620px) {
   #footer-logo {
-    bottom: calc(3.17vw - 1.15em);
+    bottom: calc(3.17vw - 0.85em);
   }
 }
