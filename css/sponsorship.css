@@ -243,15 +243,53 @@
   transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-.logo-tile:hover,
+/* Mouse: white logos turn full color on a light tile when hovered */
+@media (hover: hover) and (pointer: fine) {
+  .logo-tile:hover {
+    background: #f4f5f6;
+  }
+
+  .logo-tile:hover img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
 .logo-tile:focus-visible {
   background: #f4f5f6;
 }
 
-.logo-tile:hover img,
 .logo-tile:focus-visible img {
   filter: none;
   opacity: 1;
+}
+
+/* Phones and tablets (no hover): logos stay white; pressing and holding a
+   tile shows it in full color on a light tile (like hovering with a mouse) */
+@media (hover: none), (pointer: coarse) {
+  .logo-tile {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .logo-tile img {
+    -webkit-user-drag: none;
+  }
+
+  .logo-tile.is-pressed,
+  .logo-tile:active {
+    background: #f4f5f6;
+    transform: scale(0.97);
+  }
+
+  .logo-tile.is-pressed img,
+  .logo-tile:active img {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 .tier-sailvane .logo-tile {
@@ -398,4 +436,31 @@
 /* Footer sits above the solid page body on this page */
 #bottom-navbar {
   z-index: 2;
+}
+
+/* Hero title sweeps up as soon as the page shows (pure CSS, no waiting on scripts) */
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#page-header.hero-title-in {
+  animation: hero-title-in 0.8s ease-out 0.05s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.hero-title-in {
+    animation: hero-title-fade 0.6s ease-out both;
+  }
+
+  @keyframes hero-title-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }

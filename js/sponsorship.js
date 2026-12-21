@@ -52,3 +52,26 @@
     io.observe(el);
   });
 })();
+
+// Phones: show a sponsor logo in color while its tile is held down.
+// (Phones can't hover, so pressing stands in for the mouse-over effect.)
+(function () {
+  if (!window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+  document.querySelectorAll(".logo-tile").forEach(function (tile) {
+    function press() {
+      tile.classList.add("is-pressed");
+    }
+    function release() {
+      // keep the color a moment so a quick tap still shows it
+      setTimeout(function () {
+        tile.classList.remove("is-pressed");
+      }, 150);
+    }
+    tile.addEventListener("touchstart", press, { passive: true });
+    tile.addEventListener("touchend", release);
+    tile.addEventListener("touchcancel", release);
+    tile.addEventListener("contextmenu", function (e) {
+      e.preventDefault(); // no long-press menu while holding
+    });
+  });
+})();
