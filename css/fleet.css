@@ -6,6 +6,12 @@ body {
 
 main {
     box-sizing: border-box;
+    background-color: #151618; /* matches the fleet list and footer, so no band above the footer */
+}
+
+/* Grid only behind "Our Boat Design" */
+.design-section {
+    display: flow-root;
     background-color: #1e1f21;
     background-image:
         linear-gradient(rgba(101, 200, 208, 0.055) 1px, transparent 1px),
@@ -17,7 +23,7 @@ h3 {
     text-align: center;
 }
 
-main > .section-header {
+.design-section > .section-header {
     margin: 0 0 48px;
     padding-top: 96px;
     font-size: clamp(34px, 3.4vw, 46px);
@@ -122,7 +128,7 @@ main > .section-header {
 
 .past-boats {
     padding: 1px 0 88px;
-    background: rgba(21, 22, 24, 0.9);
+    background: #151618;
 }
 
 .past-boats > h3 {
@@ -169,7 +175,7 @@ main > .section-header {
 }
 
 @media (max-width: 700px) {
-    main > .section-header {
+    .design-section > .section-header {
         margin-bottom: 40px;
         padding-top: 96px;
         font-size: 34px;
@@ -241,7 +247,7 @@ main {
     margin-top: 55px;
 }
 
-main > .section-header {
+.design-section > .section-header {
     padding-top: 56px;
 }
 
@@ -270,7 +276,7 @@ main > .section-header {
     pointer-events: all;
 }
 
-main > .section-header + .boat-caption {
+.design-section > .section-header + .boat-caption {
     margin: -36px 0 40px;
     text-align: center;
     font-size: 16px;
@@ -309,11 +315,11 @@ main > .section-header + .boat-caption {
 }
 
 @media (max-width: 700px) {
-    main > .section-header {
+    .design-section > .section-header {
         padding-top: 40px;
     }
 
-    main > .section-header + .boat-caption {
+    .design-section > .section-header + .boat-caption {
         margin: -28px 0 28px;
         font-size: 14px;
     }
