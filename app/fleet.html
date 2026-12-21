@@ -11,7 +11,7 @@
   <link rel="shortcut icon" type="image/png" href="../images/logos/boat.png" />
   <link rel="stylesheet" href="../css/all.css?v=18">
   <script defer src="../js/all.js"></script>
-  <link rel="stylesheet" href="../css/fleet.css?v=15">
+  <link rel="stylesheet" href="../css/fleet.css?v=16">
   <script defer src="../js/fleet.js"></script>
 </head>
 
@@ -64,9 +64,7 @@
           </div>
           <h5>Sail</h5>
           <p>
-            The sail is trimmed and eased through a new rigging system that reflects traditional sailboats, 
-            as opposed to directly turning the mast.
-
+            A Mylar mainsail and jib on a carbon fiber mast and boom. A winch servo pulls the mainsheet in and lets it out to trim the sails.
           </p>
         </div>
 
@@ -76,10 +74,9 @@
             <img class="icon inner top" id="sailicontop" src="../images/icons/boat-black.png" alt="White boat">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/boat-white2.png" alt="Red boat">
           </div>
-          <h5>Deck & Hull</h5>
+          <h5>Deck &amp; Hull</h5>
           <p>
-            The hull is composed of a fiberglass layup with carbon fiber reinforcements, and the deck has a wood core also incorporating fiberglass. 
-            It is finished off with a bright red gel coat, leading to its name “Redfourty”.
+            A 1.8 m carbon fiber hull and deck, resin-infused and joined into one piece with Kevlar. Two large hatches give access to the inside.
           </p>
         </div>
 
@@ -91,9 +88,7 @@
           </div>
           <h5>Camera</h5>
           <p>
-            Our new camera system has two cameras, used to capture two different points of an object.
-            Using trigonometry on the two points of reference, we can determine how far away an object is, which we use for the “search” event in competition.
-
+            A servo-driven camera mount rotates to sweep a wider field of view, helping our computer vision find buoys during the search event.
           </p>
         </div>
       </div>
@@ -109,10 +104,9 @@
             <img class="icon inner top" id="sailicontop" src="../images/icons/gear-black.png" alt="White code">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/gear-white2.png" alt="Red code">
           </div>
-          <h5>Motor Control</h5>
+          <h5>Rudder</h5>
           <p>
-            The motor control system features two servo motors. One servo motor is used for controlling the sail trim: it uses a string to pull in and release the sail.
-            The other servo motor is connected to the rudder, used for changing the boat’s direction.
+            A carbon fiber rudder built around an aluminum shaft and turned by a servo for steering.
           </p>
         </div>
         <div class="feature-items right" onmouseover="changeImage('..\\images\\fleet\\Ballast.png')"
@@ -121,10 +115,9 @@
             <img class="icon inner top" id="sailicontop" src="../images/icons/ballast-black.png" alt="White ballast">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/ballast-white2.png" alt="Red ballast">
           </div>
-          <h5>Ballast</h5>
+          <h5>Keel &amp; Ballast</h5>
           <p>
-            The ballast is the lowest point of the boat, and adds weight to lower the boat’s center of gravity. 
-            When wind blows against the boat, the ballast provides a righting moment for the boat to rebalance.
+            A carbon fiber keel with a lead-filled bulb at the bottom lowers the center of gravity and provides a righting moment when wind heels the boat.
           </p>
         </div>
         <div class="feature-items right" onmouseover="changeImage('..\\images\\fleet\\Electronics.png')" onmouseout="reset()">
@@ -134,10 +127,7 @@
           </div>
           <h5>Electronics</h5>
           <p>
-            Two highlights of our electronics setup include a printed circuit board (PCB) and a MiniPC. 
-            Our newly designed PCB serves as a DC-DC voltage stepper, is a breakout board for our microcontroller, 
-            and integrates a step-down (buck) converter to regulate input voltages. The MiniPC acts as the brains of our boat by running our boat software, an upgrade that provides more computing power for our computer vision inference.
-
+            Separate sealed control and power boxes house our custom PCBs, MiniPC, and VectorNav GPS/IMU, keeping electronics dry and easy to swap.
           </p>
         </div>
       </div>
@@ -148,7 +138,55 @@
 
       <div class="past-boat-container">
         <div class="left">
-          <img src="../images/fleet/theblackpearl.png" alt="Sailvane 4">
+          <div class="boat-photo-placeholder" role="img" aria-label="2026-2027 Competition Boat photo coming soon"><span>Photo coming soon</span></div>
+        </div>
+        <div class="right">
+          <h4>2026-2027 Competition Boat</h4>
+          <h5>2026-2027 &middot; <span class="boat-status">In Progress</span></h5>
+          <br>
+          <p>This year&rsquo;s competition boat is built for speed. Its slender 1.9 m hull reduces drag and relies on a deep ballast keel for stability. It is also CUSail&rsquo;s first boat with an endoskeleton design: an internal carbon fiber frame that spreads loads through the whole hull. Combined with a redesigned rudder and new sails, this makes for a lighter, stiffer boat. A Teensy microcontroller sails the boat, while an NVIDIA Jetson runs the camera, competition missions, and a reinforcement-learning policy trained in our simulator, SailBench.</p>
+        </div>
+      </div>
+
+      <div class="past-boat-container">
+        <div class="left">
+          <div class="boat-photo-placeholder" role="img" aria-label="Transatlantic Boat photo coming soon"><span>Photo coming soon</span></div>
+        </div>
+        <div class="right">
+          <h4>Transatlantic Boat</h4>
+          <h5>2026-2027 &middot; <span class="boat-status">In Progress</span></h5>
+          <br>
+          <p>CUSail&rsquo;s first ocean-going boat is designed to cross the Atlantic with no human help, which we plan to attempt in the Microtransat Challenge. It has a similar endoskeleton design as our competition boat. It is built to survive storm conditions, with a rigid wing sail and a motor-driven mast. Because it must sail for weeks on its own, it is CUSail&rsquo;s first boat with no main computer: a Teensy microcontroller handles all navigation, solar panels keep it powered, and a satellite modem reports its position.</p>
+        </div>
+      </div>
+
+      <div class="past-boat-container">
+        <div class="left">
+          <div class="boat-photo-placeholder" role="img" aria-label="Flingo Floaty photo coming soon"><span>Photo coming soon</span></div>
+        </div>
+        <div class="right">
+          <h4>Flingo Floaty</h4>
+          <h5>2025-2026</h5>
+          <br>
+          <p>Flingo Floaty brought major technical advances for CUSail, starting with resin infusion. Its rounded 1.8 m carbon fiber hull, chosen through a team design competition, was joined to the deck as a single structure that needed no internal ribs. It was also the first boat developed using our physics simulation.</p>
+        </div>
+      </div>
+
+      <div class="past-boat-container">
+        <div class="left">
+          <div class="boat-photo-placeholder" role="img" aria-label="Red 40 photo coming soon"><span>Photo coming soon</span></div>
+        </div>
+        <div class="right">
+          <h4>Red 40</h4>
+          <h5>2024-2025</h5>
+          <br>
+          <p>Red 40 was CUSail&rsquo;s first boat to win the International Robotic Sailing Regatta. It was built around &ldquo;Flat Stanley,&rdquo; a 1.5 m hull that won a team design competition, and its flatter bottom greatly improved stability. The fiberglass hull was finished with a bright red gel coat that gave the boat its name. Red 40 also switched to a fixed mast, as on a traditional sailboat.</p>
+        </div>
+      </div>
+
+      <div class="past-boat-container">
+        <div class="left">
+          <img src="../images/fleet/theblackpearl.png" alt="The Black Pearl">
         </div>
         <div class="right">
           <h4>The Black Pearl</h4>
@@ -162,13 +200,13 @@
 
       <div class="past-boat-container">
         <div class="left">
-          <img src="../images/fleet/thegodfather.png" alt="Sailvane 4">
+          <img src="../images/fleet/thegodfather.png" alt="The Codfather">
         </div>
         <div class="right">
-          <h4>The Godfather</h4>
+          <h4>The Codfather</h4>
           <h5>2022-2023</h5>
           <br>
-          <p>The Godfather replaced the old flat-plate keel with an airfoil-shaped keel to reduce drag. It was made from acrylic airfoils, a foam core and a carbon fiber layup. The rudder was redesigned with a larger aspect ratio and a 3D-printed body on a steel stock, which made it stronger and easier to manufacture.
+          <p>The Codfather replaced the old flat-plate keel with an airfoil-shaped keel to reduce drag. It was made from acrylic airfoils, a foam core and a carbon fiber layup. The rudder was redesigned with a larger aspect ratio and a 3D-printed body on a steel stock, which made it stronger and easier to manufacture.
             <br><br>
             The motor control was also rebuilt with aluminum rails, bearings and shaft collars to stop the gear slippage seen in past designs. Heat-resistant ABS boxes were added to protect the electronics.</p>
         </div>

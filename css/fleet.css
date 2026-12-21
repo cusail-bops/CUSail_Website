@@ -214,3 +214,23 @@ main > .section-header {
         gap: 20px;
     }
 }
+
+/* Placeholder until boat photos are added */
+.boat-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 2px dashed rgba(101, 200, 208, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+.boat-status {
+    color: #fff;
+    font-weight: 600;
+}
