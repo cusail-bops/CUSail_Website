@@ -554,3 +554,33 @@ p {
     line-height: 1.2;
   }
 }
+
+/* ===== Logo on the left of the top menu (links to the About page) ===== */
+#top-navbar-brand {
+  position: absolute;
+  top: 0;
+  left: 1.5em;
+  height: 55px;
+  display: flex;
+  align-items: center;
+}
+
+#top-navbar-brand img {
+  height: 40px;
+  width: auto;
+  transition: transform 0.2s ease;
+}
+
+#top-navbar-brand:hover img {
+  transform: scale(1.08);
+}
+
+@media (max-width: 750px) {
+  #top-navbar {
+    position: relative;
+  }
+
+  #top-navbar-brand {
+    left: 1em;
+  }
+}

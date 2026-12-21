@@ -457,3 +457,61 @@ body {
 #application-button-section {
   align-items: center;
 }
+
+/* Bigger "Join CUSail!" title */
+.application-container .join-title {
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+}
+
+/* Deadline under the application button */
+#application-button-section .application-due {
+  margin: -10px 0 20px;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+}
+
+/* Slightly smaller, tighter Join box */
+.apply-body .application-container {
+  width: min(38%, 540px);
+  min-width: 420px;
+  padding: 0.25rem 1.25rem 1.25rem;
+}
+
+.apply-body .application-container .join-title {
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.apply-body #application-button-section {
+  padding-bottom: 20px;
+}
+
+.apply-body #coffee-chat-button-section {
+  padding-bottom: 24px;
+}
+
+.apply-body .application-container h4 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.apply-body .application-container p {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .apply-body .application-container {
+    width: auto;
+    min-width: 0;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .apply-body .application-container {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}
