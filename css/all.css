@@ -410,3 +410,92 @@ p {
     margin-left: 20em;
   }
 }
+/* ===== Footer site map ===== */
+#site-map {
+  width: 16em;
+  margin-left: 2em;
+}
+
+.site-map-links {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 0.3em 1.75em;
+  margin-top: 1em;
+}
+
+.site-map-links a {
+  white-space: nowrap;
+}
+
+/* Desktop: Cornell notice on the right, boat logo tucked in the corner */
+@media (min-width: 1200px) {
+  #cornell-info {
+    margin-left: auto;
+    margin-right: 10em;
+  }
+
+  #footer-logo {
+    right: 1.5em;
+  }
+}
+
+/* Laptop / tablet: notice moves to a second row so nothing overlaps */
+@media (min-width: 621px) and (max-width: 1199px) {
+  #bottom-navbar {
+    height: 330px;
+  }
+
+  main {
+    padding-bottom: 360px;
+  }
+
+  #bottom-navbar-container {
+    flex-wrap: wrap;
+    padding-left: 5em;
+    box-sizing: border-box;
+  }
+
+  #follow-us {
+    margin-left: 0;
+  }
+
+  #contact-us {
+    margin-left: 1em;
+  }
+
+  #cornell-info {
+    flex-basis: 100%;
+    max-width: 28em;
+    margin: 1.25em 0 0;
+  }
+
+  #footer-logo {
+    right: 2em;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 760px) {
+  #bottom-navbar-container {
+    padding-left: 2em;
+  }
+
+  #site-map {
+    margin-left: 1em;
+  }
+}
+
+/* Phone: everything stacks and centers */
+@media (max-width: 620px) {
+  #site-map {
+    width: 100%;
+    max-width: 20rem;
+    margin: 1em 0 0;
+    text-align: center;
+  }
+
+  .site-map-links {
+    justify-content: center;
+    justify-items: center;
+  }
+}
