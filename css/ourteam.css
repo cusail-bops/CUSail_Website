@@ -350,10 +350,15 @@ h4 {
   }
 }
 
+/* Same near-black background as the Sponsors page */
+body {
+  background-color: #111213;
+}
+
 /* ===== Team member cards (DBF-style: photo card, info on hover) ===== */
 
 .team-section {
-  max-width: 1180px;
+  max-width: 1400px;
   margin: 4.5rem auto 0;
   padding: 0 1.25rem;
   text-align: center;
@@ -389,9 +394,14 @@ h4 {
   margin-top: 2rem;
 }
 
+/* rows after the first (subsystem leads, then members) sit a bit closer */
+.team-grid + .team-grid {
+  margin-top: 1.5rem;
+}
+
 .member {
   position: relative;
-  width: 250px;
+  width: 312px;
   aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
@@ -430,7 +440,7 @@ h4 {
 .member-info h4 {
   margin: 0;
   font-family: 'Poppins', 'Open Sans', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -465,7 +475,7 @@ h4 {
   flex: 1;
   margin: 0.9rem 0 0;
   overflow-y: auto;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   line-height: 1.45;
   text-align: left;
 }
@@ -497,17 +507,12 @@ h4 {
   margin-top: auto;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
 .member-term {
-  padding: 0.1rem 0.45rem;
-  border-radius: 6px;
-  background: #65c8d0;
-  color: #111315;
   font-weight: 700;
-  letter-spacing: 0.03em;
 }
 
 .member-linkedin img {
