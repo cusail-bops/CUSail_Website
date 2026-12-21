@@ -566,7 +566,7 @@ p {
 }
 
 #top-navbar-brand img {
-  height: 40px;
+  height: 42px;
   width: auto;
   transition: transform 0.2s ease;
 }
@@ -582,5 +582,38 @@ p {
 
   #top-navbar-brand {
     left: 1em;
+  }
+}
+
+/* ===== "Donate" button in the top menu (white, next to the blue Apply) ===== */
+#navbar-links-container a.nav-donate,
+#mobile-navbar-links-container a.nav-donate {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.4em 1em;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #111315;
+  font-weight: 800;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#navbar-links-container a.nav-donate:hover,
+#mobile-navbar-links-container a.nav-donate:hover {
+  background-color: #65C8D0;
+  color: #111315;
+}
+
+@media (max-width: 900px) {
+  #navbar-links-container a.nav-donate {
+    padding: 0.35em 0.8em;
+  }
+}
+
+@media (max-width: 620px) {
+  #mobile-navbar-links-container a.nav-donate {
+    align-self: flex-start;
+    margin-top: 0.4em;
+    padding: 0.5em 1.2em;
   }
 }

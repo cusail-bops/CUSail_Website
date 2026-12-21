@@ -542,3 +542,14 @@ body {
     to { opacity: 1; }
   }
 }
+
+/* Join box sits fully below the photo (no overlap) */
+.apply-body .application-container {
+  top: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.apply-body {
+  padding-top: 3.5rem;
+}
