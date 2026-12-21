@@ -499,3 +499,38 @@ p {
     justify-items: center;
   }
 }
+
+/* ===== "Apply" button in the top menu ===== */
+#navbar-links-container a.nav-apply,
+#mobile-navbar-links-container a.nav-apply {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.4em 1em;
+  border-radius: 8px;
+  background-color: #65C8D0;
+  color: #111315;
+  font-weight: 800;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#navbar-links-container a.nav-apply:hover,
+#mobile-navbar-links-container a.nav-apply:hover,
+#navbar-links-container a.nav-apply.onThisPage,
+#mobile-navbar-links-container a.nav-apply.onThisPage {
+  background-color: #FFFFFF;
+  color: #111315;
+}
+
+@media (max-width: 900px) {
+  #navbar-links-container a.nav-apply {
+    padding: 0.35em 0.8em;
+  }
+}
+
+@media (max-width: 620px) {
+  #mobile-navbar-links-container a.nav-apply {
+    align-self: flex-start;
+    margin-top: 0.4em;
+    padding: 0.5em 1.2em;
+  }
+}

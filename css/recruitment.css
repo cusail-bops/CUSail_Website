@@ -328,3 +328,89 @@ iframe{
   }
 }
 
+/* ===== Apply page: fixed full-screen photo, page scrolls over it (like Sponsors) ===== */
+body {
+  background-color: #111213;
+}
+
+.apply-page {
+  margin-top: 55px; /* fixed navbar height */
+  padding-bottom: 0 !important;
+}
+
+.apply-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 55px);
+  min-height: 420px;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  clip-path: inset(0); /* the fixed photo only shows inside the hero */
+}
+
+.apply-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url(../images/teamphotos/boba_social_2026.jpg) center / cover;
+}
+
+.apply-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 16, 18, 0.45);
+}
+
+.apply-page #page-header {
+  position: relative;
+  margin: 0;
+  font-family: "Archivo", "Open Sans", sans-serif;
+  font-size: clamp(2.75rem, 8vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Everything below the photo: solid, so it slides up over it */
+.apply-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 17rem;
+  background: #111213;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.apply-body .application-container {
+  margin-top: 0;
+  top: -4rem; /* overlaps the bottom of the photo slightly */
+  margin-bottom: -2rem;
+  border-radius: 18px;
+  background-color: #1a1b1d;
+  padding: 0.5rem 1.5rem 1.75rem;
+}
+
+#bottom-navbar {
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .apply-page {
+    margin-top: 0; /* navbar is static below 900px */
+  }
+
+  .apply-hero {
+    height: 80vh;
+  }
+
+  .apply-body .application-container {
+    width: auto;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}

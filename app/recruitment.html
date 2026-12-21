@@ -3,14 +3,14 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>CUSail | Recruitment</title>
+  <title>CUSail | Apply</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="shortcut icon" type="image/png" href="../images/logos/boat.png" />
-  <link rel="stylesheet" href="../css/all.css?v=9" />
+  <link rel="stylesheet" href="../css/all.css?v=10" />
   <script defer src="../js/all.js"></script>
-  <link rel="stylesheet" href="../css/recruitment.css?v=8" />
+  <link rel="stylesheet" href="../css/recruitment.css?v=9" />
   <link rel="stylesheet" href="../css/animations.css?v=8" />
   <script defer src="../js/recruitment.js"></script>
   <script data-require="jquery@2.0.3" data-semver="2.0.3" src="https://code.jquery.com/jquery-2.0.3.min.js"></script>
@@ -25,12 +25,12 @@
       <div id="navbar-links-container">
         <a class="notOnThisPage" href="../index.html">About</a>
         <a class="notOnThisPage" href="./ourteam.html">Team</a>
-        <a class="onThisPage" href="./recruitment.html">Recruitment</a>
         <a class="notOnThisPage" href="./fleet.html">Fleet</a>
         <a class="notOnThisPage" href="./sponsorship.html">Sponsors</a>
         <a class="notOnThisPage" href="./gallery.html">Gallery</a>
         <a class="notOnThisPage" href="./contact.html">Contact Us</a>
         <a class="notOnThisPage" href="./givingday.html">Crowdfunding</a>
+        <a class="onThisPage nav-apply" href="./recruitment.html">Apply</a>
       </div>
       <img id="hamburger-icon" class="navhidden" src="../images/icons/Hamburger.svg?v=5" alt="hamburger icon" />
     </nav>
@@ -38,18 +38,22 @@
       <div id="mobile-navbar-links-container">
         <a class="notOnThisPage" href="../index.html">About</a>
         <a class="notOnThisPage" href="./ourteam.html">Team</a>
-        <a class="onThisPage" href="./recruitment.html">Recruitment</a>
         <a class="notOnThisPage" href="./fleet.html">Fleet</a>
         <a class="notOnThisPage" href="./sponsorship.html">Sponsors</a>
         <a class="notOnThisPage" href="./gallery.html">Gallery</a>
         <a class="notOnThisPage" href="./contact.html">Contact Us</a>
         <a class="notOnThisPage" href="./givingday.html">Crowdfunding</a>
+        <a class="onThisPage nav-apply" href="./recruitment.html">Apply</a>
       </div>
     </nav>
   </header>
-  <main>
-    <div id="team-photo-container">
-      <img id="team-photo" src="../images/teamphotos/boba_social_2026.jpg" alt="CUSail team at the 2026 boba social" />
+  <main class="apply-page">
+    <section class="apply-hero">
+      <div class="apply-bg" aria-hidden="true"></div>
+      <h1 id="page-header">Apply</h1>
+    </section>
+
+    <div class="apply-body">
       <div class="application-container">
         <h3 class="section-header">Join CUSail!</h3>
         <div id="application-button-section">
@@ -60,7 +64,6 @@
         <p>Wednesday, September 23, 7:00 PM @ Snee Hall 1134</p>
         <p>Wednesday, October 7, 5:00 PM @ Snee Hall 1134</p>
       </div>
-    </div>
 
     <div id="text-video-section">
       <h4 id="coffee-chat">Interested in Coffee Chatting?</h4>
@@ -178,6 +181,7 @@
             have!</p>
         </div>
       </div>
+    </div>
   </main>
   <footer>
     <nav id="bottom-navbar">
@@ -215,7 +219,7 @@
           <div class="footer-text-container site-map-links">
             <a href="../index.html">About</a>
             <a href="./ourteam.html">Team</a>
-            <a href="./recruitment.html">Recruitment</a>
+            <a href="./recruitment.html">Apply</a>
             <a href="./fleet.html">Fleet</a>
             <a href="./sponsorship.html">Sponsors</a>
             <a href="./gallery.html">Gallery</a>
@@ -233,6 +237,20 @@
       <img id="waves-img" src="../images/icons/waves.png" alt="waves">
     </nav>
   </footer>
+  <script>
+    (function () {
+      function fit() {
+        var body = document.querySelector(".apply-body");
+        var footer = document.getElementById("bottom-navbar");
+        if (!body || !footer) return;
+        var pad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+        body.style.paddingBottom = Math.max(64, footer.offsetHeight - pad + 64) + "px";
+      }
+      window.addEventListener("load", fit);
+      window.addEventListener("resize", fit);
+      fit();
+    })();
+  </script>
 </body>
 
 </html>
