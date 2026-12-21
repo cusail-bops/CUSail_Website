@@ -8,12 +8,81 @@ body {
   --accent: #65c8d0;
   --rule: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.6);
-  max-width: 1180px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  margin-top: 55px; /* fixed navbar height */
+  padding-bottom: 0 !important;
+}
+
+/* ----- Top: fixed full-screen team photo with "Get in Touch" (like Apply) ----- */
+.contact-photo-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 55px);
+  min-height: 420px;
+  padding: 0 1.25rem;
   box-sizing: border-box;
+  clip-path: inset(0); /* the fixed photo only shows inside this section */
+}
+
+.contact-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url(../images/contact/competition.PNG) center 40% / cover;
+}
+
+.contact-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 16, 18, 0.45);
+}
+
+.contact-page #page-header {
+  position: relative;
+  margin: 0;
+  font-family: "Archivo", "Open Sans", sans-serif;
+  font-size: clamp(2.75rem, 8vw, 5.75rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes hero-title-in {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: none; }
+}
+
+#page-header.hero-title-in {
+  animation: hero-title-in 0.8s ease-out 0.05s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.hero-title-in {
+    animation: hero-title-fade 0.6s ease-out both;
+  }
+
+  @keyframes hero-title-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* Everything below the photo: solid, so it slides up over it */
+.contact-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.5rem 17rem;
+  background: #111213;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+}
+
+#bottom-navbar {
+  z-index: 2;
 }
 
 .contact-eyebrow {
@@ -54,15 +123,14 @@ body {
 
 /* Info list + photo */
 .contact-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 3.5rem;
-  align-items: center;
-  padding: 3rem 0 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 0 1rem;
 }
 
 .contact-lead {
   margin: 0 0 1.5rem;
+  text-align: center;
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.5;
@@ -174,14 +242,13 @@ body {
   color: var(--accent);
 }
 
-@media (max-width: 860px) {
-  .contact-main {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+@media (max-width: 900px) {
+  .contact-page {
+    margin-top: 0; /* navbar is static below 900px */
   }
 
-  .contact-photo {
-    order: -1;
+  .contact-photo-hero {
+    height: 80vh;
   }
 }
 
