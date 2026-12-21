@@ -349,3 +349,239 @@ h4 {
     color: rgba(255, 255, 255, 0.88);
   }
 }
+
+/* ===== Team member cards (DBF-style: photo card, info on hover) ===== */
+
+.team-section {
+  max-width: 1180px;
+  margin: 4.5rem auto 0;
+  padding: 0 1.25rem;
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.team-title {
+  margin: 0 0 0.6rem;
+  font-family: 'Poppins', 'Open Sans', sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+}
+
+.team-blurb {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.team-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #65c8d0;
+}
+
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.member {
+  position: relative;
+  width: 250px;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2c2e31;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.member:focus-visible {
+  outline: 2px solid #65c8d0;
+  outline-offset: 3px;
+}
+
+.member-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Name + role over the bottom of the photo */
+.member-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3rem 0.75rem 0.9rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  color: #ffffff;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.member-tag h4,
+.member-info h4 {
+  margin: 0;
+  font-family: 'Poppins', 'Open Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.member-tag p {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Info panel that appears on hover */
+.member-info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.1rem 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1b1b1b;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.member-role {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #2a7f86;
+}
+
+.member-facts {
+  flex: 1;
+  margin: 0.9rem 0 0;
+  overflow-y: auto;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.member-facts dt {
+  display: inline;
+  font-weight: 700;
+  font-style: italic;
+  color: #2a7f86;
+}
+
+.member-facts dd {
+  display: inline;
+  margin: 0;
+}
+
+.member-facts dd::after {
+  content: "";
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.member-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.member-term {
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: #65c8d0;
+  color: #111315;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.member-linkedin img {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+/* Hover (mouse), keyboard focus, or tap (phones) */
+@media (hover: hover) and (pointer: fine) {
+  .member:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .member:hover .member-info {
+    opacity: 1;
+  }
+
+  .member:hover .member-tag {
+    opacity: 0;
+  }
+}
+
+.member:focus-within .member-info,
+.member.is-open .member-info {
+  opacity: 1;
+}
+
+.member:focus-within .member-tag,
+.member.is-open .member-tag {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .team-grid {
+    gap: 0.9rem;
+  }
+
+  .member {
+    width: calc(50% - 0.45rem);
+  }
+
+  .member-info {
+    padding: 0.9rem 0.75rem 0.75rem;
+  }
+
+  .member-facts {
+    font-size: 0.76rem;
+  }
+
+  .member-foot {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .member {
+    width: min(320px, 100%);
+  }
+
+  .member-facts {
+    font-size: 0.88rem;
+  }
+
+  .member-foot {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member,
+  .member-info,
+  .member-tag {
+    transition: none;
+  }
+}
