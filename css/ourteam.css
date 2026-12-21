@@ -742,3 +742,71 @@ main {
     margin-bottom: 0;
   }
 }
+
+/* ---------- Card grid: 5 across on desktop ---------- */
+@media (min-width: 601px) {
+  .team-grid {
+    gap: 1.25rem;
+  }
+
+  .member {
+    width: calc((100% - 2 * 1.25rem) / 3); /* tablets: 3 across */
+  }
+}
+
+@media (min-width: 900px) {
+  .member {
+    width: calc((100% - 3 * 1.25rem) / 4); /* small laptops: 4 across */
+  }
+}
+
+@media (min-width: 1150px) {
+  .member {
+    width: calc((100% - 4 * 1.25rem) / 5); /* desktop: 5 across */
+    max-width: 280px;
+  }
+}
+
+/* Smaller cards: tighten the text so the info still fits */
+@media (min-width: 601px) {
+  .member-tag h4,
+  .member-info h4 {
+    font-size: 1.05rem;
+  }
+
+  .member-tag p,
+  .member-role {
+    font-size: 0.8rem;
+  }
+
+  .member-info {
+    padding: 1rem 0.85rem 0.85rem;
+  }
+
+  .member-facts {
+    margin-top: 0.7rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .member-facts dd::after {
+    margin-bottom: 0.35rem;
+  }
+
+  .member-foot {
+    gap: 0.25rem 0.5rem;
+    padding-top: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .member-linkedin img {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (min-width: 1150px) {
+  .team-section {
+    padding: 0 3rem; /* breathing room at the screen edges */
+  }
+}
