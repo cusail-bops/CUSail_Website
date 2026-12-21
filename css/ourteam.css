@@ -640,7 +640,7 @@ main > .team-intro {
 
 .team-intro-text {
   max-width: 46rem;
-  margin: 0 0 1.25rem;
+  margin: 0 0 2rem;
   font-family: 'Poppins', sans-serif;
   font-size: 1.15rem;
   font-weight: 400;
@@ -721,7 +721,7 @@ main {
     padding: 3rem 3rem 1.5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto 1fr;
     column-gap: 3.5rem;
     align-items: start;
   }
@@ -734,7 +734,7 @@ main {
 
   .team-intro .team-photo-wrap {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     align-self: center;
   }
 
