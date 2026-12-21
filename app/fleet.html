@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../css/all.css?v=18">
   <script defer src="../js/all.js"></script>
   <link rel="stylesheet" href="../css/fleet.css?v=16">
-  <script defer src="../js/fleet.js"></script>
+  <script defer src="../js/fleet.js?v=2"></script>
 </head>
 
 <body>
@@ -56,7 +56,7 @@
     <h3 class="section-header">Our Boat Design</h3>
     <div id="boatfeatures">
       <div class="leftcolumn">
-        <div class="feature-items designleft" onmouseover="changeImage('..\\images\\fleet\\Sail.png')"
+        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-sail.png')"
           onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/wind-black.png" alt="Wind Icon">
@@ -68,7 +68,7 @@
           </p>
         </div>
 
-        <div class="feature-items designleft" onmouseover="changeImage('..\\images\\fleet\\DeckHull.png')"
+        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-hull.png')"
           onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/boat-black.png" alt="White boat">
@@ -80,25 +80,25 @@
           </p>
         </div>
 
-        <div class="feature-items designleft" onmouseover="changeImage('..\\images\\fleet\\Camera.png')"
+        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-sensors.png')"
           onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/sensor-black.png" alt="White sensor">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/sensor-white2.png" alt="Red sensor">
           </div>
-          <h5>Camera</h5>
+          <h5>Sensors</h5>
           <p>
-            A servo-driven camera mount rotates to sweep a wider field of view, helping our computer vision find buoys during the search event.
+            A masthead anemometer measures wind speed and direction, while a VectorNav GPS/IMU tracks the boat&rsquo;s position, heading, and motion, giving our sailing algorithm what it needs to sail on its own.
           </p>
         </div>
       </div>
 
       <div class="middlecolumn">
-        <img id="boatpicmain" src="../images/fleet/FullBoat.png" alt="Boatpic">
+        <img id="boatpicmain" src="../images/fleet/flingo-full.png" alt="Flingo Floaty">
       </div>
 
       <div class="rightcolumn">
-        <div class="feature-items right" onmouseover="changeImage('..\\images\\fleet\\MotorControl.png')"
+        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-rudder.png')"
           onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/gear-black.png" alt="White code">
@@ -109,7 +109,7 @@
             A carbon fiber rudder built around an aluminum shaft and turned by a servo for steering.
           </p>
         </div>
-        <div class="feature-items right" onmouseover="changeImage('..\\images\\fleet\\Ballast.png')"
+        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-keel.png')"
           onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/ballast-black.png" alt="White ballast">
@@ -120,7 +120,7 @@
             A carbon fiber keel with a lead-filled bulb at the bottom lowers the center of gravity and provides a righting moment when wind heels the boat.
           </p>
         </div>
-        <div class="feature-items right" onmouseover="changeImage('..\\images\\fleet\\Electronics.png')" onmouseout="reset()">
+        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-electronics.png')" onmouseout="reset()">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/chip-black.png" alt="White chip">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/chip-white2.png" alt="Red chip">
@@ -162,7 +162,7 @@
 
       <div class="past-boat-container">
         <div class="left">
-          <div class="boat-photo-placeholder" role="img" aria-label="Flingo Floaty photo coming soon"><span>Photo coming soon</span></div>
+          <img src="../images/fleet/flingofloaty.png" alt="Flingo Floaty">
         </div>
         <div class="right">
           <h4>Flingo Floaty</h4>
@@ -174,7 +174,7 @@
 
       <div class="past-boat-container">
         <div class="left">
-          <div class="boat-photo-placeholder" role="img" aria-label="Red 40 photo coming soon"><span>Photo coming soon</span></div>
+          <img src="../images/fleet/red40.png" alt="Red 40">
         </div>
         <div class="right">
           <h4>Red 40</h4>

@@ -3,5 +3,5 @@ function changeImage(a) {
 }
 
 function reset() {
-    document.getElementById("boatpicmain").src="../images/fleet/FullBoat.png";
+    document.getElementById("boatpicmain").src="../images/fleet/flingo-full.png";
 }
