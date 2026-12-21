@@ -534,3 +534,18 @@ p {
     padding: 0.5em 1.2em;
   }
 }
+
+/* ===== Vertically center the top menu links in the bar ===== */
+@media (min-width: 751px) {
+  #navbar-links-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  #navbar-links-container a {
+    line-height: 1.2;
+  }
+}

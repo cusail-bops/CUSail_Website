@@ -387,6 +387,9 @@ body {
 }
 
 .apply-body .application-container {
+  width: min(45%, 720px);
+  margin-left: auto; /* was 30% left / 30% right, which pushed the box off-center */
+  margin-right: auto;
   margin-top: 0;
   top: -4rem; /* overlaps the bottom of the photo slightly */
   margin-bottom: -2rem;
