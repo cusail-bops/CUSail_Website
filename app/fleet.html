@@ -9,10 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="../images/logos/boat-logo.svg" />
   <link rel="shortcut icon" type="image/png" href="../images/logos/boat.png" />
-  <link rel="stylesheet" href="../css/all.css?v=18">
+  <link rel="stylesheet" href="../css/all.css?v=19">
   <script defer src="../js/all.js"></script>
-  <link rel="stylesheet" href="../css/fleet.css?v=16">
-  <script defer src="../js/fleet.js?v=2"></script>
+  <link rel="stylesheet" href="../css/fleet.css?v=18">
+  <script defer src="../js/fleet.js?v=3"></script>
 </head>
 
 <body>
@@ -54,10 +54,10 @@
 
   <main>
     <h3 class="section-header">Our Boat Design</h3>
+    <p class="boat-caption">Flingo Floaty</p>
     <div id="boatfeatures">
       <div class="leftcolumn">
-        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-sail.png')"
-          onmouseout="reset()">
+        <div class="feature-items designleft" data-part="sail" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/wind-black.png" alt="Wind Icon">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/wind-white2.png" alt="Wind Icon">
@@ -68,8 +68,7 @@
           </p>
         </div>
 
-        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-hull.png')"
-          onmouseout="reset()">
+        <div class="feature-items designleft" data-part="hull" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/boat-black.png" alt="White boat">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/boat-white2.png" alt="Red boat">
@@ -80,8 +79,7 @@
           </p>
         </div>
 
-        <div class="feature-items designleft" onmouseover="changeImage('../images/fleet/flingo-sensors.png')"
-          onmouseout="reset()">
+        <div class="feature-items designleft" data-part="sensors" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/sensor-black.png" alt="White sensor">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/sensor-white2.png" alt="Red sensor">
@@ -94,12 +92,23 @@
       </div>
 
       <div class="middlecolumn">
-        <img id="boatpicmain" src="../images/fleet/flingo-full.png" alt="Flingo Floaty">
+        <div class="boat-figure">
+          <img id="boatpicmain" src="../images/fleet/flingo-full.png" alt="Flingo Floaty">
+          <svg class="boat-hotspots" viewBox="0 0 2260 4096" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g transform="translate(92.63 355) scale(2.74351)">
+              <g data-part="sail"><path d="M55 876 L392 22 L404 870 Z"/><path d="M423 78 L679 904 L422 904 Z"/><rect x="400" y="14" width="26" height="890"/><rect x="74" y="868" width="342" height="20"/></g>
+              <g data-part="hull"><path d="M60 896 L732 896 Q560 1004 300 1024 Q150 1016 64 986 Z"/></g>
+              <g data-part="electronics"><rect x="180" y="924" width="115" height="50"/></g>
+              <g data-part="sensors"><rect x="645" y="800" width="90" height="104"/></g>
+              <g data-part="rudder"><path d="M160 1008 L219 1008 L215 1130 L165 1130 Z"/></g>
+              <g data-part="keel"><path d="M290 1014 L391 1014 L370 1268 L410 1268 L410 1292 L286 1292 L286 1268 L318 1268 Z"/></g>
+            </g>
+          </svg>
+        </div>
       </div>
 
       <div class="rightcolumn">
-        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-rudder.png')"
-          onmouseout="reset()">
+        <div class="feature-items right" data-part="rudder" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/gear-black.png" alt="White code">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/gear-white2.png" alt="Red code">
@@ -109,8 +118,7 @@
             A carbon fiber rudder built around an aluminum shaft and turned by a servo for steering.
           </p>
         </div>
-        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-keel.png')"
-          onmouseout="reset()">
+        <div class="feature-items right" data-part="keel" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/ballast-black.png" alt="White ballast">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/ballast-white2.png" alt="Red ballast">
@@ -120,7 +128,7 @@
             A carbon fiber keel with a lead-filled bulb at the bottom lowers the center of gravity and provides a righting moment when wind heels the boat.
           </p>
         </div>
-        <div class="feature-items right" onmouseover="changeImage('../images/fleet/flingo-electronics.png')" onmouseout="reset()">
+        <div class="feature-items right" data-part="electronics" tabindex="0">
           <div class="outer">
             <img class="icon inner top" id="sailicontop" src="../images/icons/chip-black.png" alt="White chip">
             <img class="icon inner bottom" id="sailiconbottom" src="../images/icons/chip-white2.png" alt="Red chip">
@@ -306,7 +314,7 @@
             </a> -->
             <a target="_blank" href="https://www.instagram.com/cusail/">
               Instagram
-              <img id="instagram-icon" class="footer-icon" src="../images/icons/instagram-white.png" alt="Instagram Icon">
+              <img id="instagram-icon" class="footer-icon" src="../images/icons/instagram.svg" alt="Instagram Icon">
             </a>
             <a target="_blank" href="https://www.linkedin.com/company/cusail/">
               LinkedIn
@@ -314,7 +322,7 @@
             </a>
             <a target="_blank" href="https://www.youtube.com/channel/UCYLMLKmgTJUMDos3ekQzPNg">
               Youtube
-              <img id="youtube-icon" class="footer-icon" src="../images/icons/youtube-white.png" alt="Youtube Icon">
+              <img id="youtube-icon" class="footer-icon" src="../images/icons/youtube.svg" alt="Youtube Icon">
             </a>
           </div>
         </div>
@@ -337,6 +345,11 @@
             <a href="./contact.html">Contact</a>
             <a target="_blank" rel="noopener noreferrer" href="https://securelb.imodules.com/s/1717/giving/interior.aspx?sid=1717&amp;gid=2&amp;pgid=403&amp;cid=1031&amp;dids=1643&amp;sort=1&amp;bledit=13">Donate</a>
           </div>
+        </div>
+
+        <div id="cornell-info">
+          <p>This organization is a registered student organization of Cornell University.</p>
+          <a href="https://hr.cornell.edu/about/workplace-rights/equal-education-and-employment">Equal Education and Employment</a>
         </div>
       </div>
       <a href="../index.html"><img id="footer-logo" src="../images/logos/footer-boat.svg" alt="boat logo"></a>

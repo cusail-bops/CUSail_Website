@@ -63,7 +63,7 @@ main > .section-header {
     border-top: 1px solid rgba(101, 200, 208, 0.28);
 }
 
-.feature-items:hover {
+.feature-items.is-active {
     color: #fff;
     background: rgba(101, 200, 208, 0.09);
 }
@@ -103,12 +103,13 @@ main > .section-header {
     transition: opacity 0.5s linear;
 }
 
-.feature-items:hover #sailicontop {
+.feature-items.is-active #sailicontop {
     opacity: 0;
 }
 
 #boatpicmain {
     position: absolute;
+    inset: 0;
     top: 0;
     bottom: 0;
     width: 100%;
@@ -233,4 +234,87 @@ main > .section-header {
 .boat-status {
     color: #fff;
     font-weight: 600;
+}
+
+/* Grid starts right under the menu bar */
+main {
+    margin-top: 55px;
+}
+
+main > .section-header {
+    padding-top: 56px;
+}
+
+/* Boat picture, clickable parts and caption */
+.middlecolumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.boat-figure {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.boat-hotspots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.boat-hotspots [data-part] {
+    fill: transparent;
+    cursor: pointer;
+    pointer-events: all;
+}
+
+main > .section-header + .boat-caption {
+    margin: -36px 0 40px;
+    text-align: center;
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.feature-items {
+    cursor: default;
+    outline: none;
+}
+
+.feature-items:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(101, 200, 208, 0.6);
+}
+
+/* Phones: press and hold, no long-press menu or text selection */
+@media (hover: none), (pointer: coarse) {
+    #boatfeatures {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #boatfeatures img {
+        -webkit-user-drag: none;
+    }
+}
+
+@media (max-width: 750px) {
+    main {
+        margin-top: 0; /* menu bar is not fixed on phones */
+    }
+}
+
+@media (max-width: 700px) {
+    main > .section-header {
+        padding-top: 40px;
+    }
+
+    main > .section-header + .boat-caption {
+        margin: -28px 0 28px;
+        font-size: 14px;
+    }
 }

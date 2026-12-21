@@ -654,3 +654,25 @@ p {
     right: 1.5em;
   }
 }
+
+/* Footer boat floats in the water: the waterline sits just under the deck at every
+   screen width (waves are 4.44vw tall; boat is 228/195 as tall as it is wide) */
+#bottom-navbar {
+  overflow: hidden;
+}
+
+#footer-logo {
+  bottom: calc(3.17vw - 2.65em);
+}
+
+@media (min-width: 1200px) {
+  #footer-logo {
+    bottom: calc(3.17vw - 2.65em);
+  }
+}
+
+@media (max-width: 620px) {
+  #footer-logo {
+    bottom: calc(3.17vw - 1.15em);
+  }
+}
