@@ -69,3 +69,19 @@ function reset() {
         el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     });
 })();
+
+// Keep the footer from covering the end of the fleet list (the footer is taller on phones)
+(function () {
+    var main = document.querySelector("main");
+    var footer = document.getElementById("bottom-navbar");
+    if (!main || !footer) return;
+    function fit() {
+        main.style.paddingBottom = "";
+        var css = parseFloat(getComputedStyle(main).paddingBottom) || 0;
+        var need = footer.offsetHeight + 24;
+        if (need > css) main.style.paddingBottom = need + "px";
+    }
+    window.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+    fit();
+})();
