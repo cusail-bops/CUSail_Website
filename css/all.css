@@ -617,3 +617,40 @@ p {
     padding: 0.5em 1.2em;
   }
 }
+
+/* ===== Menu layout: page links centered in the bar, Donate + Apply on the right ===== */
+@media (min-width: 751px) {
+  #navbar-links-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    display: block;
+    pointer-events: none; /* lets the logo underneath stay clickable */
+  }
+
+  #navbar-links-container .nav-center,
+  #navbar-links-container .nav-actions {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+
+  #navbar-links-container .nav-center {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #navbar-links-container .nav-actions {
+    right: 1.5em;
+  }
+}

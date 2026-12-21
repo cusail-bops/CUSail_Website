@@ -1,76 +1,197 @@
-#main-container{
+/* ===== Contact page (layout inspired by Cornell Racing) ===== */
+
+body {
+  background-color: #111213;
+}
+
+.contact-page {
+  --accent: #65c8d0;
+  --rule: rgba(255, 255, 255, 0.12);
+  --muted: rgba(255, 255, 255, 0.6);
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  box-sizing: border-box;
+}
+
+.contact-eyebrow {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-}
-
-#getintouch{
-  width: 45%;
-  margin-left: 4em;
-  max-width: 800px;
-}
-
-#getintouch img{
-  width: 100%;
-  border: 1px solid black;
-}
-
-#getintouch p{
-  margin-top: 1em;
-  margin-bottom: 1em;
-}
-
-#contactus{
-  width: 30%;
-  margin-left: 6em;
-  max-width: 500px;
-}
-
-#contactus h5{
-  margin-top: 2em;
-}
-
-#contactus a:hover{
-  color: black;
-}
-
-#media-container{
-  margin-top: 3em;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-}
-
-#media-container div{
-  align-self: center;
-  width: 18%;
-}
-
-#media-container img{
-  width: 70%;
-}
-
-@media (max-width: 700px){
-#main-container{
-  flex-direction: column;
   align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-#getintouch{
-  width: 75%;
-  margin-left: 0em;
+.contact-eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: var(--accent);
 }
 
-#contactus{
-  margin-top: 4em;
-  margin-left: 0em;
-  width: 75%;
+/* Title band */
+.contact-hero {
+  padding: 2.5rem 0 2.25rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-main{
-  margin-bottom: 8em;
+.contact-title {
+  margin: 0;
+  font-family: "Archivo", "Open Sans", sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-align: left;
 }
+
+/* Info list + photo */
+.contact-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding: 3rem 0 1rem;
+}
+
+.contact-lead {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.contact-list {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-row dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-top: 0.2rem;
+}
+
+.contact-row dd {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.contact-row a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-row a:hover {
+  color: #ffffff;
+}
+
+.contact-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Short FAQ */
+.contact-faq {
+  padding: 3rem 0 1rem;
+}
+
+.contact-subtitle {
+  margin: 0 0 1.5rem;
+  font-family: "Archivo", "Open Sans", sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.contact-q {
+  border-top: 1px solid var(--rule);
+}
+
+.contact-q:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-q summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.contact-q summary::-webkit-details-marker {
+  display: none;
+}
+
+.contact-q summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.contact-q[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.contact-q p {
+  margin: 0 0 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+.contact-q a {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .contact-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-photo {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .contact-row dd {
+    text-align: left;
+  }
 }
