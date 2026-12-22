@@ -46,3 +46,130 @@ main > .section-header:first-child {
     margin-top: 0; /* menu bar is not fixed on phones */
   }
 }
+
+/* Page title is an h1 now; keep the same size as before */
+main > h1.section-header {
+  font-size: 36px;
+}
+
+/* Click a photo to see it full size */
+#photo-container img {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+#photo-container img:hover,
+#photo-container img:focus-visible {
+  transform: scale(1.03);
+}
+
+#photo-container img:focus-visible {
+  outline: 2px solid #65C8D0;
+  outline-offset: 2px;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 9, 10, 0.94);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-img {
+  max-width: 88vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox button {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  background: rgba(101, 200, 208, 0.35);
+  outline: none;
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.lightbox-nav {
+  top: 50%;
+  width: 48px;
+  height: 64px;
+  margin-top: -32px;
+  border-radius: 8px;
+  font-size: 44px;
+}
+
+.lightbox-prev {
+  left: 2vw;
+}
+
+.lightbox-next {
+  right: 2vw;
+}
+
+.lightbox-count {
+  position: absolute;
+  pointer-events: none;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 700px) {
+  .lightbox-img {
+    max-width: 100vw;
+    max-height: 78vh;
+    border-radius: 0;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 10px;
+    margin-top: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 34px;
+  }
+
+  .lightbox-prev {
+    left: 16px;
+  }
+
+  .lightbox-next {
+    right: 16px;
+  }
+}
