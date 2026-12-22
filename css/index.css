@@ -39,7 +39,7 @@ main {
 #title h2 {
   margin-top: 0.4em;
   font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .hero-blurb {
@@ -707,7 +707,7 @@ main {
   padding: 0;
   margin-top: 0.5em;
   font-size: clamp(18px, 2vw, 24px);
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .hero-blurb {
@@ -1231,8 +1231,9 @@ main { padding-bottom: 300px; }
 
 .hero-variant-editorial #title h2 {
   font-size: clamp(15px, 1.5vw, 19px);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 @media (max-width: 800px) {

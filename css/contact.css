@@ -8,77 +8,29 @@ body {
   --accent: #65c8d0;
   --rule: rgba(255, 255, 255, 0.12);
   --muted: rgba(255, 255, 255, 0.6);
-  margin-top: 55px; /* fixed navbar height */
-  padding-bottom: 0 !important;
+  margin-top: 8em; /* same top space as the Team page */
+  padding-top: 0;
+  padding-bottom: 0 !important; /* the footer script pads .page-intro instead */
 }
 
-/* ----- Top: fixed full-screen team photo with "Get in Touch" (like Apply) ----- */
-.contact-photo-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 55px);
-  min-height: 420px;
-  padding: 0 1.25rem;
-  box-sizing: border-box;
-  clip-path: inset(0); /* the fixed photo only shows inside this section */
+/* Contact details sit under the intro text, beside the photo on wide screens */
+.contact-page .contact-list {
+  margin-top: 2rem;
 }
 
-.contact-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: url(../images/contact/competition.PNG) center 40% / cover;
-}
-
-.contact-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(14, 16, 18, 0.45);
-}
-
-.contact-page #page-header {
-  position: relative;
-  margin: 0;
-  font-family: "Archivo", "Open Sans", sans-serif;
-  font-size: clamp(2.75rem, 8vw, 5.75rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-@keyframes hero-title-in {
-  from { opacity: 0; transform: translateY(60px); }
-  to { opacity: 1; transform: none; }
-}
-
-#page-header.hero-title-in {
-  animation: hero-title-in 0.8s ease-out 0.05s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #page-header.hero-title-in {
-    animation: hero-title-fade 0.6s ease-out both;
+@media (min-width: 1000px) {
+  .contact-page .page-intro {
+    grid-template-rows: auto auto 1fr;
   }
 
-  @keyframes hero-title-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .contact-page .page-intro-photo {
+    grid-row: 1 / span 3;
   }
-}
 
-/* Everything below the photo: solid, so it slides up over it */
-.contact-body {
-  position: relative;
-  z-index: 1;
-  padding: 0 1.5rem 17rem;
-  background: #111213;
-  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
+  .contact-page .contact-list {
+    grid-column: 1;
+    align-self: start;
+  }
 }
 
 #bottom-navbar {
@@ -112,28 +64,13 @@ body {
 
 .contact-title {
   margin: 0;
-  font-family: "Archivo", "Open Sans", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 800;
   line-height: 1;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.01em;
   text-align: left;
-}
-
-/* Info list + photo */
-.contact-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 4rem 0 1rem;
-}
-
-.contact-lead {
-  margin: 0 0 1.5rem;
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.5;
 }
 
 .contact-list {
@@ -189,10 +126,10 @@ body {
 
 .contact-subtitle {
   margin: 0 0 1.5rem;
-  font-family: "Archivo", "Open Sans", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: clamp(1.75rem, 3.5vw, 2.4rem);
   font-weight: 800;
-  text-transform: uppercase;
+  text-transform: none;
   text-align: left;
 }
 
@@ -242,13 +179,9 @@ body {
   color: var(--accent);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 750px) {
   .contact-page {
-    margin-top: 0; /* navbar is static below 900px */
-  }
-
-  .contact-photo-hero {
-    height: 80vh;
+    margin-top: 1rem; /* same as the Team page on phones */
   }
 }
 

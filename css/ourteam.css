@@ -6,14 +6,14 @@
   width: 50%;
   text-align: left;
   margin: auto;
-  font-family: 'Poppins';
+  font-family: 'Open Sans', sans-serif;
   font-size: 30px;
   font-weight: 400;
 }
 
 #sub-heading, #mech-team, #nav-team, #bops-team{
   padding-top: 15px;
-  font-family: 'Poppins';
+  font-family: 'Open Sans', sans-serif;
   font-size: 30px;
   font-weight: 400;
 }
@@ -103,7 +103,7 @@ h3 {
   flex-wrap: wrap;
   justify-content: center;
   margin: 2em;
-  font-family: 'Open Sans';
+  font-family: 'Open Sans', sans-serif;
 }
 
 .member-card{
@@ -160,17 +160,17 @@ h3 {
   padding-left: 12px;
   padding-top: 12px;
   height: 109px;
-  font-family: 'Open Sans';
+  font-family: 'Open Sans', sans-serif;
 }
 
 p {
-  font-family: 'Open Sans';
+  font-family: 'Open Sans', sans-serif;
   font-size: 15px ;
 }
 
 h4 {
-  font-family: 'Open Sans';
-  font-weight: 700;
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 800;
   font-size: 20px;
   margin: 0em;
 }
@@ -372,9 +372,9 @@ body {
 
 .team-title {
   margin: 0 0 0.6rem;
-  font-family: 'Poppins', 'Open Sans', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .team-blurb {
@@ -444,9 +444,9 @@ body {
 .member-tag h4,
 .member-info h4 {
   margin: 0;
-  font-family: 'Poppins', 'Open Sans', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .member-tag p {
@@ -630,9 +630,9 @@ main > .team-intro {
 
 .team-intro-title {
   margin: 0 0 1.25rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(2.6rem, 6vw, 4rem);
-  font-weight: 300;
+  font-weight: 800;
   line-height: 1.1;
   color: #fff;
   text-align: left;
@@ -641,7 +641,7 @@ main > .team-intro {
 .team-intro-text {
   max-width: 46rem;
   margin: 0 0 2rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.7;
@@ -651,7 +651,7 @@ main > .team-intro {
 
 .team-intro-hint {
   margin: 0 0 2rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   color: #65c8d0;
   text-align: left;

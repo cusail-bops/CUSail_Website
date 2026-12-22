@@ -1,11 +1,22 @@
 /* ===== Sponsorship page ===== */
 
+body {
+  background-color: #111213;
+}
+
 .sponsor-page {
   --accent: #65c8d0;
   --panel: #1a1b1d;
   --text-muted: #ffffff;
-  --heading-font: "Archivo", "Open Sans", sans-serif;
-  margin-top: 55px; /* fixed navbar height */
+  --heading-font: "Open Sans", sans-serif;
+  /* content lines up with the edges of .page-intro */
+  --content-width: calc(1100px - 3rem);
+  --gutter: 1.5rem;
+  --space-section: 4.5rem; /* between major sections */
+  --space-block: 2rem; /* between a heading/banner and what follows */
+  display: flow-root; /* keeps the banner's top margin inside the page */
+  margin-top: 8em; /* same top space as the Team page */
+  padding-top: 0;
   padding-bottom: 0 !important; /* .sponsor-body reserves the footer space instead of all.css main padding */
   box-sizing: border-box;
 }
@@ -16,54 +27,15 @@
   font-family: var(--heading-font);
 }
 
-/* ----- Hero: photo stays fixed full-screen, page scrolls over it ----- */
-
-.sponsor-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: url(../images/index/cayuga-lake.jpg) center / cover;
+@media (min-width: 1000px) {
+  .sponsor-page {
+    --content-width: calc(1400px - 6rem);
+    --gutter: 3rem;
+  }
 }
 
-.sponsor-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(14, 16, 18, 0.45);
-}
-
-.sponsor-hero {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 55px);
-  min-height: 420px;
-  padding: 0 1.25rem;
-  box-sizing: border-box;
-  clip-path: inset(0); /* the fixed photo only shows inside the hero */
-}
-
-/* Everything below the hero: solid, so it slides up over the photo */
 .sponsor-body {
-  position: relative;
-  z-index: 1;
-  padding: 5rem 0 17rem; /* bottom: room for the wave footer */
-  background: #111213;
-  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.35);
-}
-
-#page-header {
-  position: relative;
-  margin: 0;
-  font-size: clamp(2.75rem, 8vw, 5.75rem);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  text-align: center;
-  text-transform: uppercase;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  padding: var(--space-block) 0 17rem; /* bottom: room for the wave footer */
 }
 
 /* ----- Buttons ----- */
@@ -72,12 +44,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 12rem;
-  padding: 0.75rem 1.4rem;
+  min-width: 10rem;
+  padding: 0.6rem 1.2rem;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   color: #ffffff;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   box-sizing: border-box;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
@@ -109,10 +81,12 @@
 
 /* ----- Thank you / become a sponsor ----- */
 
-.sponsor-intro {
-  max-width: 1040px;
+.sponsor-intro,
+.sponsor-wall {
+  box-sizing: border-box;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 var(--gutter);
   scroll-margin-top: 80px;
 }
 
@@ -126,7 +100,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2.25rem 2rem;
+  padding: 1.75rem 1.75rem 1.5rem;
   text-align: center;
   border-radius: 18px;
   background: var(--panel);
@@ -136,18 +110,16 @@
 
 .intro-panel h4 {
   margin: 0;
-  font-size: 2.1rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
-  word-spacing: 0.15em;
   color: var(--accent);
 }
 
 .intro-panel > p {
   flex: 1;
-  margin: 1rem 0 1.75rem;
-  font-size: 1.12rem;
-  line-height: 1.7;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: var(--text-muted);
 }
 
@@ -158,15 +130,12 @@
 /* ----- Sponsor wall ----- */
 
 .sponsor-wall {
-  max-width: 1480px;
-  margin: 6rem auto 0;
-  padding: 0 1.25rem;
-  scroll-margin-top: 80px;
+  margin-top: var(--space-section);
 }
 
 .sponsor-page .section-header {
-  margin: 0 0 1rem;
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -178,10 +147,14 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  margin: 3.5rem 0 1.5rem;
+  margin: 3rem 0 1rem;
   color: #ffffff;
   font-weight: 800;
   letter-spacing: -0.02em;
+}
+
+.sponsor-wall > .section-header + .tier-label {
+  margin-top: var(--space-block);
 }
 
 .tier-label::before,
@@ -193,20 +166,20 @@
 }
 
 .tier-label-sailvane {
-  font-size: 2.2rem;
+  font-size: 1.6rem;
   color: var(--accent);
 }
 
 .tier-label-motorboat {
-  font-size: 1.85rem;
+  font-size: 1.4rem;
 }
 
 .tier-label-sailboat {
-  font-size: 1.55rem;
+  font-size: 1.25rem;
 }
 
 .tier-label-kayak {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   color: #ffffff;
 }
 
@@ -216,16 +189,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .logo-tile {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 296px;
-  height: 156px;
-  padding: 0.5rem;
+  width: 222px;
+  height: 110px;
+  padding: 0.75rem;
   border-radius: 12px;
   box-sizing: border-box;
   transition: background-color 0.25s ease;
@@ -233,7 +206,7 @@
 
 .logo-tile img {
   max-width: 100%;
-  max-height: 96px;
+  max-height: 68px;
   width: auto;
   height: auto;
   margin: 0;
@@ -293,30 +266,27 @@
 }
 
 .tier-sailvane .logo-tile {
-  width: 296px;
-  height: 195px;
+  height: 140px;
 }
 
 .tier-sailvane .logo-tile img {
-  max-height: 126px;
+  max-height: 92px;
 }
 
 .tier-motorboat .logo-tile {
-  width: 296px;
-  height: 174px;
+  height: 124px;
 }
 
 .tier-motorboat .logo-tile img {
-  max-height: 111px;
+  max-height: 80px;
 }
 
 .tier-kayak .logo-tile {
-  width: 290px;
-  height: 138px;
+  height: 100px;
 }
 
 .tier-kayak .logo-tile img {
-  max-height: 81px;
+  max-height: 58px;
 }
 
 /* Contributors: individual / family donors, listed by name */
@@ -341,25 +311,31 @@
 
 /* ----- Responsive ----- */
 
-@media (max-width: 900px) {
+@media (max-width: 750px) {
   .sponsor-page {
-    margin-top: 0; /* navbar is static below 900px */
+    margin-top: 1rem; /* same as the Team page on phones */
   }
 
   .sponsor-body {
     padding-bottom: 19rem;
   }
 
-  .sponsor-hero {
-    height: 80vh;
+  .sponsor-page {
+    --space-section: 3.5rem;
+    --space-block: 1.5rem;
+    --gutter: 1.1rem;
   }
 }
 
 @media (max-width: 640px) {
-  .tier-label-sailvane { font-size: 1.8rem; }
-  .tier-label-motorboat { font-size: 1.55rem; }
-  .tier-label-sailboat { font-size: 1.35rem; }
-  .tier-label-kayak { font-size: 1.2rem; }
+  .tier-label-sailvane { font-size: 1.4rem; }
+  .tier-label-motorboat { font-size: 1.25rem; }
+  .tier-label-sailboat { font-size: 1.15rem; }
+  .tier-label-kayak { font-size: 1.05rem; }
+
+  .tier-label {
+    margin-top: 2.25rem;
+  }
 
   .sponsor-body {
     padding-bottom: 28rem; /* stacked footer is taller on phones */
@@ -379,88 +355,26 @@
 
   .logo-grid {
     justify-content: center;
-    gap: 1rem 1.5rem;
+    gap: 0.5rem 0.75rem;
   }
 
   .logo-tile,
   .tier-sailvane .logo-tile,
   .tier-motorboat .logo-tile,
   .tier-kayak .logo-tile {
-    width: 44%;
-    height: 130px;
+    width: calc(50% - 0.375rem);
+    height: 96px;
   }
 
   .logo-tile img,
   .tier-sailvane .logo-tile img,
   .tier-motorboat .logo-tile img,
   .tier-kayak .logo-tile img {
-    max-height: 90px;
+    max-height: 60px;
   }
 }
 
-/* ----- Scroll-reveal animations (driven by js/sponsorship.js) ----- */
-
-.reveal-ready [data-reveal] {
-  opacity: 0;
-  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
-}
-
-.reveal-ready [data-reveal="fade-up"] {
-  transform: translateY(100px);
-}
-
-.reveal-ready [data-reveal="zoom-in"] {
-  transform: scale(0.85);
-}
-
-.reveal-ready [data-reveal].revealed {
-  opacity: 1;
-  transform: none;
-}
-
-/* once finished, drop the animation layer so text renders crisp */
-.reveal-ready [data-reveal].reveal-done {
-  transition: none;
-  transform: none;
-  will-change: auto;
-}
-
-/* Reduced motion: keep a gentle fade, skip the movement */
-@media (prefers-reduced-motion: reduce) {
-  .reveal-ready [data-reveal] {
-    transform: none !important;
-    transition: opacity 0.6s ease-in-out;
-  }
-}
-
-/* Footer sits above the solid page body on this page */
+/* Footer sits above the page body on this page */
 #bottom-navbar {
   z-index: 2;
-}
-
-/* Hero title sweeps up as soon as the page shows (pure CSS, no waiting on scripts) */
-@keyframes hero-title-in {
-  from {
-    opacity: 0;
-    transform: translateY(60px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-#page-header.hero-title-in {
-  animation: hero-title-in 0.8s ease-out 0.05s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #page-header.hero-title-in {
-    animation: hero-title-fade 0.6s ease-out both;
-  }
-
-  @keyframes hero-title-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
 }

@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  font-family: 'Open Sans';
+  font-family: 'Open Sans', sans-serif;
   scroll-behavior: smooth;
   margin: 0em;
   min-height: 100vh;
@@ -11,6 +11,13 @@ body {
   padding-bottom: 50px;
   color: #FFFFFF;
   background-color: #1e1f21;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 main {
@@ -34,50 +41,53 @@ p {
 }
 
 
-h1 {
-  font-family: 'Open Sans';
+h1,
+h2,
+h3,
+h4,
+h5,
+h5b,
+.section-header,
+.footer-heading,
+.team-title,
+.team-intro-title {
+  font-family: 'Open Sans', sans-serif;
   font-weight: 800;
+  text-transform: none;
+}
+
+h1 {
   font-size: 110px;
   margin: 0em;
 }
 
 h2 {
-  font-family: 'Open Sans';
-  font-weight: 600;
   font-size: 35px;
   margin: 0em;
 }
 
 h3 {
-  font-family: 'Open Sans';
-  font-weight: 800;
   font-size: 36px;
   margin: 0em;
 }
 
 h4 {
-  font-family: 'Open Sans';
-  font-weight: 700;
   font-size: 25px;
   margin: 0em;
 }
 
 h5 {
-  font-family: 'Open Sans';
-  font-weight: 700;
   font-size: 18px;
   margin: 0em;
 }
 
 h5b {
-  font-family: 'Open Sans';
-  font-weight: bold;
   font-size: 18px;
   margin: 0em;
 }
 
 p {
-  font-family: 'Open Sans';
+  font-family: 'Open Sans', sans-serif;
   font-weight: 400;
   font-size: 15px;
 }
@@ -86,6 +96,81 @@ p {
   text-align: center;
   margin-top: 2em;
   margin-bottom: 1em;
+}
+
+/* Page intro shared by Sponsors and Contact; mirrors the Team page intro */
+.page-intro {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1rem;
+  text-align: left;
+}
+
+.page-intro-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1.1;
+  color: #fff;
+  text-align: left;
+}
+
+.page-intro-text {
+  max-width: 46rem;
+  margin: 0 0 2rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #fff;
+}
+
+.page-intro-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 750px) {
+  .page-intro {
+    padding: 1.5rem 1.1rem 0.5rem;
+  }
+
+  .page-intro-text {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .page-intro-photo {
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .page-intro {
+    max-width: 1400px;
+    padding: 3rem 3rem 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+
+  .page-intro-title,
+  .page-intro-text {
+    grid-column: 1;
+  }
+
+  .page-intro-text {
+    margin-bottom: 0;
+  }
+
+  .page-intro-photo {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
 }
 
 
@@ -169,7 +254,7 @@ p {
 .footer-heading {
   font-size: 20px;
   margin-top: 1.5em;
-  font-weight: bold;
+  font-weight: 800;
 }
 
 .footer-text-container {
@@ -410,24 +495,6 @@ p {
     margin-left: 20em;
   }
 }
-/* ===== Footer site map ===== */
-#site-map {
-  width: 16em;
-  margin-left: 2em;
-}
-
-.site-map-links {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: start;
-  gap: 0.3em 1.75em;
-  margin-top: 1em;
-}
-
-.site-map-links a {
-  white-space: nowrap;
-}
-
 /* Desktop: Cornell notice on the right, boat logo tucked in the corner */
 @media (min-width: 1200px) {
   #cornell-info {
@@ -443,11 +510,11 @@ p {
 /* Laptop / tablet: notice moves to a second row so nothing overlaps */
 @media (min-width: 621px) and (max-width: 1199px) {
   #bottom-navbar {
-    height: 330px;
+    height: 280px;
   }
 
   main {
-    padding-bottom: 360px;
+    padding-bottom: 310px;
   }
 
   #bottom-navbar-container {
@@ -478,25 +545,6 @@ p {
 @media (min-width: 621px) and (max-width: 760px) {
   #bottom-navbar-container {
     padding-left: 2em;
-  }
-
-  #site-map {
-    margin-left: 1em;
-  }
-}
-
-/* Phone: everything stacks and centers */
-@media (max-width: 620px) {
-  #site-map {
-    width: 100%;
-    max-width: 20rem;
-    margin: 1em 0 0;
-    text-align: center;
-  }
-
-  .site-map-links {
-    justify-content: center;
-    justify-items: center;
   }
 }
 
