@@ -1265,3 +1265,8 @@ main { padding-bottom: 300px; }
     font-size: 14px;
   }
 }
+
+/* Same near-black background as the other pages */
+body {
+  background-color: #111213;
+}
